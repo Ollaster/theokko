@@ -12,7 +12,7 @@ export const clients: { src: string; hover?: string; scale?: number }[] = [
   { src: "/images/clients/03.svg", hover: "/images/clients/03-hover.svg" },
   { src: "/images/clients/04.svg", hover: "/images/clients/04-hover.svg" },              // destination
   { src: "/images/clients/05.svg", hover: "/images/clients/05-hover.svg", scale: 1.1 },  // Expansion Dieppe (thin lines)
-  { src: "/images/clients/06.svg", hover: "/images/clients/06-hover.svg" },              // LAMTRAC
+  { src: "/images/clients/06.svg", hover: "/images/clients/06-hover.svg", scale: 0.7 },              // LAMTRAC
   { src: "/images/clients/07.svg", hover: "/images/clients/07-hover.svg", scale: 0.8 },  // ok mark (very solid)
   { src: "/images/clients/08.svg", hover: "/images/clients/08-hover.svg" },              // acadienne
   { src: "/images/clients/09.svg", hover: "/images/clients/09-hover.svg" },              // Shippagan
