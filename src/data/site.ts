@@ -1,10 +1,26 @@
 import type { T } from "../i18n/ui";
 
-/** Client logos. When a "-hover" version exists it fades in on hover. */
-export const clients: { src: string; hover?: string }[] = Array.from({ length: 13 }, (_, i) => {
-  const n = String(i + 1).padStart(2, "0");
-  return { src: `/images/clients/${n}.svg`, hover: n === "11" ? undefined : `/images/clients/${n}-hover.svg` };
-});
+/**
+ * Client logos, in the order they scroll.
+ * - hover: optional colour version that fades in on hover
+ * - scale: optional optical correction. 1 = automatic size. Try 0.85 for a logo
+ *   that looks too heavy/bold, 1.15 for one that looks too light/thin.
+ */
+export const clients: { src: string; hover?: string; scale?: number }[] = [
+  { src: "/images/clients/01.svg", hover: "/images/clients/01-hover.svg" },              // AIDA
+  { src: "/images/clients/02.svg", hover: "/images/clients/02-hover.svg", scale: 0.9 },  // CLF (very solid)
+  { src: "/images/clients/03.svg", hover: "/images/clients/03-hover.svg" },
+  { src: "/images/clients/04.svg", hover: "/images/clients/04-hover.svg" },              // destination
+  { src: "/images/clients/05.svg", hover: "/images/clients/05-hover.svg", scale: 1.1 },  // Expansion Dieppe (thin lines)
+  { src: "/images/clients/06.svg", hover: "/images/clients/06-hover.svg" },              // LAMTRAC
+  { src: "/images/clients/07.svg", hover: "/images/clients/07-hover.svg", scale: 0.8 },  // ok mark (very solid)
+  { src: "/images/clients/08.svg", hover: "/images/clients/08-hover.svg" },              // acadienne
+  { src: "/images/clients/09.svg", hover: "/images/clients/09-hover.svg" },              // Shippagan
+  { src: "/images/clients/10.svg", hover: "/images/clients/10-hover.svg", scale: 0.9 },  // star
+  { src: "/images/clients/11.svg" },                                                     // Restigouche
+  { src: "/images/clients/12.svg", hover: "/images/clients/12-hover.svg", scale: .8 },              // VIVIFY
+  { src: "/images/clients/13.svg", hover: "/images/clients/13-hover.svg" },              // Tempo Music
+];
 
 export const archive = [
   "01.jpg", "02.png", "03.jpg", "04.png", "05.jpg",

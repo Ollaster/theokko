@@ -1,32 +1,111 @@
 ---
+// "we've collaborated with" logo carousel.
+// How it works: the logo list is printed TWICE in one long row (the "track").
+// CSS slides the track left by exactly half its width, then jumps back to the
+// start. Because the second half is an identical copy, the jump is invisible,
+// so it looks like an endless loop. No JavaScript needed.
+import { readFileSync } from "node:fs";
 import { ui, type Lang } from "../i18n/ui";
 import { clients } from "../data/site";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+
+// ---- Optical sizing ----
+// Giving every logo the same HEIGHT makes wide logos look tiny and compact
+// logos look huge. Instead we size by shape: the wider the logo, the shorter
+// it gets, so every logo takes up a similar amount of visual space.
+const BASE = 44;      // height (px) of a "typical" logo, about 3x wider than tall
+const TYPICAL = 3;    // what counts as typical (width ÷ height)
+const STRENGTH = 0.4; // 0 = all same height, 0.5 = all same area. 0.4 is a softer middle.
+const MIN = 24, MAX = 58;
+
+function ratioOf(src: string): number {
+  // Reads the logo's width/height from the SVG file itself.
+  try {
+    const svg = readFileSync(`public${src}`, "utf8");
+    const vb = svg.match(/viewBox=["']\s*[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
+    if (vb) return Number(vb[1]) / Number(vb[2]);
+    const w = svg.match(/\bwidth=["']([\d.]+)/), h = svg.match(/\bheight=["']([\d.]+)/);
+    if (w && h) return Number(w[1]) / Number(h[1]);
+  } catch {}
+  return TYPICAL; // file not found yet → treat it as typical
+}
+
+const logos = clients.map((c) => {
+  const h = BASE * Math.pow(ratioOf(c.src) / TYPICAL, -STRENGTH) * (c.scale ?? 1);
+  return { ...c, height: Math.round(Math.min(MAX, Math.max(MIN, h))) };
+});
 ---
-<section class="clients wrap">
-  <h2>{ui.clients[lang]}</h2>
-  <ul>
-    {clients.map((c) => (
-      <li>
-        <img src={c.src} alt="" loading="lazy" />
-        {c.hover && <img src={c.hover} alt="" loading="lazy" class="hover" />}
-      </li>
-    ))}
-  </ul>
+<section class="clients">
+  <h2 class="wrap">{ui.clients[lang]}</h2>
+
+  <div class="marquee">
+    <div class="track">
+      {[0, 1].map((copy) => (
+        <ul aria-hidden={copy === 1 ? "true" : undefined}>
+          {logos.map((c) => (
+            <li style={`--h:${c.height}px`}>
+              <img src={c.src} alt="" loading="lazy" />
+              {c.hover && <img src={c.hover} alt="" loading="lazy" class="hover" />}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
 </section>
 
 <style>
+  /* ---- Things you'll most likely want to tweak ---- */
+  .clients {
+    --speed: 40s;        /* time for one full loop: bigger = slower */
+    --gap: 72px;         /* space between logos */
+    /* Logo sizes are set at the top of this file (BASE, STRENGTH)
+       and per logo in src/data/site.ts (scale). */
+  }
+
   .clients { padding-top: 28px; padding-bottom: 44px; border-top: 1px solid var(--line); }
   h2 { font-size: 15px; margin-bottom: 28px; }
+
+  /* The window you look through. Edges fade out with a mask. */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  /* The long row that moves. */
+  .track {
+    display: flex;
+    width: max-content;
+    animation: scroll var(--speed) linear infinite;
+  }
+  .marquee:hover .track { animation-play-state: paused; }
+
+  @keyframes scroll {
+    to { transform: translateX(-50%); }
+  }
+
   ul {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 28px 36px; align-items: center;
+    display: flex; align-items: center;
+    gap: var(--gap);
+    padding-right: var(--gap); /* keeps spacing even where the two copies meet */
   }
-  li { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
-  img { max-height: 44px; width: auto; transition: opacity .25s; }
-  .hover { position: absolute; opacity: 0; }
+  ul { height: 64px; } /* fixed row height so logos line up on their centres */
+  li { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+  img { height: var(--h); width: auto; max-width: none; transition: opacity .25s; }
+
+  /* Hover: swap to the "-hover" version of the logo when there is one */
+  .hover { position: absolute; left: 0; top: 0; opacity: 0; }
   li:hover .hover { opacity: 1; }
   li:hover img:not(.hover):has(+ .hover) { opacity: 0; }
+
+  /* People who turn off motion in their system settings get a static, wrapping grid */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; padding-inline: var(--pad); }
+    .track { width: auto; animation: none; }
+    ul { flex-wrap: wrap; gap: 28px 40px; padding-right: 0; height: auto; }
+    ul[aria-hidden] { display: none; }
+  }
 </style>

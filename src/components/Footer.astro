@@ -29,10 +29,12 @@ const year = new Date().getFullYear();
   .logo { display: flex; }
   .social { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
   .top a:not(.logo):hover { color: var(--red); }
+  .footer { container-type: inline-size; }
   .wordmark {
     font-weight: 800; letter-spacing: -0.045em; line-height: .82;
-    font-size: 17.4vw; white-space: nowrap; text-align: center;
-    padding-top: .1em; margin-inline: -0.02em;
+    font-size: calc((100cqw - 2 * var(--pad)) / 4.98);
+    white-space: nowrap; text-align: center;
+    padding: .1em var(--pad) 0;
   }
   .legal { text-align: center; font-size: 11px; color: #b5b5b5; padding: 22px 0 18px; }
 </style>
