@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import Clients from "../components/Clients.astro";
+import { services } from "../data/site";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  h1: { en: "What we <strong>do</strong>", fr: "Ce qu'on <strong>fait</strong>" },
+  intro: {
+    en: [
+      "Brand identity is the core. Everything else is built around it, brought in when the project needs it, not because it sounds like a complete package.",
+      "We don't try to do everything. We do brand identity well, and we bring in what each project actually needs. If you don't need a website, we won't build you one. If you do, we'll make sure it holds the same weight as everything else.",
+    ],
+    fr: [
+      "L'identité de marque, c'est le cœur. Tout le reste se construit autour, ajouté quand le projet en a besoin, pas parce que ça fait un forfait complet.",
+      "On n'essaie pas de tout faire. On fait de l'identité de marque, et on la fait bien, en ajoutant ce dont chaque projet a vraiment besoin. Si vous n'avez pas besoin d'un site web, on ne vous en fera pas. Si oui, on s'assure qu'il a autant de poids que tout le reste.",
+    ],
+  },
+  builtFor: { en: "Built for:", fr: "Pour :" },
+};
+---
+<Base lang={lang} title="services">
+  <section class="hero"><h1 set:html={t.h1[lang]} /></section>
+  <div class="intro">{t.intro[lang].map((p) => <p>{p}</p>)}</div>
+
+  <section class="list">
+    {services.map((s, i) => (
+      <div class="svc wrap">
+        <div class="name">
+          <span class="n">{String(i + 1).padStart(2, "0")}</span>
+          <h2 set:html={s.name[lang]} />
+        </div>
+        <div class="body">
+          <h3>{s.title[lang]}</h3>
+          {s.body.map((b) => <p>{b[lang]}</p>)}
+          <p class="for">{t.builtFor[lang]} {s.builtFor[lang]}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <Clients lang={lang} />
+  <CTA lang={lang} variant="services" />
+</Base>
+
+<style>
+  .list { padding-top: 6px; }
+  .svc { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding-top: 22px; padding-bottom: 24px; }
+  .svc + .svc { border-top: 1px solid var(--line); }
+  .n { display: block; color: var(--orange); font-size: 12px; margin-bottom: 2px; }
+  h2 { font-size: 16px; line-height: 1.1; }
+  h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .body p { font-size: 14px; color: #222; max-width: 90ch; }
+  .body p + p { margin-top: .9em; }
+  .body .for { color: var(--orange); font-size: 12px; }
+  @media (max-width: 720px) {
+    .svc { grid-template-columns: 1fr; gap: 10px; }
+    h2 :global(br) { display: none; }
+  }
+</style>

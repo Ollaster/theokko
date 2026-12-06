@@ -1,0 +1,81 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import { featured } from "../data/projects";
+import { href, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const t = {
+  h1: { en: "We're <strong>ok kollective.</strong><br>Your brand, done right", fr: "Nous sommes <strong>ok kollective.</strong><br>Votre marque, bien faite" },
+  typed: { en: "it's ok", fr: "c'est ok" },
+  intro: { en: "Brand identity for founders who take their business seriously.", fr: "L'identité de marque pour les fondateurs qui prennent leur entreprise au sérieux." },
+  selected: { en: "selected projects", fr: "projets choisis" },
+  all: { en: "see all work", fr: "voir tous les projets" },
+};
+---
+<Base lang={lang}>
+  <section class="hero home-hero">
+    <h1 set:html={t.h1[lang]} />
+    <p class="typed" data-text={t.typed[lang]} aria-label={t.typed[lang]}><span aria-hidden="true"></span><i aria-hidden="true"></i></p>
+  </section>
+
+  <div class="intro"><p>{t.intro[lang]}</p></div>
+
+  <section class="selected wrap">
+    <header>
+      <h2>{t.selected[lang]}</h2>
+      <a href={href(lang, "/work")} class="link-accent">{t.all[lang]}</a>
+    </header>
+    <div class="grid">
+      {featured.map((p) => (
+        <a href={href(lang, `/work/${p.slug}`)} class="card">
+          <div class="img"><img src={p.images[0]} alt={p.name} loading="lazy" /></div>
+          <p>{p.name}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <CTA lang={lang} />
+</Base>
+
+<script>
+  // Typewriter for "it's ok": types, holds, deletes, repeats.
+  const el = document.querySelector<HTMLElement>(".typed");
+  const out = el?.querySelector("span");
+  if (el && out) {
+    const text = el.dataset.text || "";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) out.textContent = text;
+    else {
+      let i = 0, dir = 1;
+      const tick = () => {
+        i += dir;
+        out.textContent = text.slice(0, i);
+        let delay = dir > 0 ? 110 : 60;
+        if (i === text.length) { dir = -1; delay = 2200; }
+        else if (i === 0) { dir = 1; delay = 600; }
+        setTimeout(tick, delay);
+      };
+      setTimeout(tick, 500);
+    }
+  }
+</script>
+
+<style>
+  .home-hero { padding-top: clamp(90px, 18vh, 200px); }
+  .typed { font-size: clamp(26px, 3vw, 42px); margin-top: 24px; min-height: 1.2em; }
+  .typed i { display: inline-block; width: 2px; height: .9em; background: currentColor; margin-left: 3px; vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .selected { padding-top: 22px; padding-bottom: 40px; }
+  .selected header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+  .card .img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: #f2f2f2; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card:hover img { transform: scale(1.03); }
+  .card p { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>

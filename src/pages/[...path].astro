@@ -1,0 +1,39 @@
+---
+// One route file builds every page in both languages:
+//   /            /fr/
+//   /work        /fr/work        /work/<slug>   /fr/work/<slug>
+//   /visualarchive  /services  /about  /contact  (+ /fr/ versions)
+import Home from "../views/Home.astro";
+import Work from "../views/Work.astro";
+import Project from "../views/Project.astro";
+import Archive from "../views/Archive.astro";
+import Services from "../views/Services.astro";
+import About from "../views/About.astro";
+import Contact from "../views/Contact.astro";
+import { LANGS } from "../i18n/ui";
+import { published } from "../data/projects";
+
+export function getStaticPaths() {
+  const pages = ["", "work", "visualarchive", "services", "about", "contact"];
+  const paths = [];
+  for (const lang of LANGS) {
+    const prefix = lang === "fr" ? "fr" : "";
+    for (const page of pages) {
+      paths.push({ params: { path: [prefix, page].filter(Boolean).join("/") || undefined }, props: { lang, page } });
+    }
+    for (const project of published) {
+      paths.push({ params: { path: [prefix, "work", project.slug].filter(Boolean).join("/") }, props: { lang, page: "project", project } });
+    }
+  }
+  return paths;
+}
+
+const { lang, page, project } = Astro.props;
+---
+{page === "" && <Home lang={lang} />}
+{page === "work" && <Work lang={lang} />}
+{page === "project" && <Project lang={lang} project={project} />}
+{page === "visualarchive" && <Archive lang={lang} />}
+{page === "services" && <Services lang={lang} />}
+{page === "about" && <About lang={lang} />}
+{page === "contact" && <Contact lang={lang} />}

@@ -1,0 +1,83 @@
+@import "@fontsource/league-spartan/400.css";
+@import "@fontsource/league-spartan/600.css";
+@import "@fontsource/league-spartan/800.css";
+
+:root {
+  --orange: #f7931d;
+  --red: #f15b29;
+  --ink: #000;
+  --muted: #787878;
+  --line: #ececec;
+  --bg: #fff;
+  --pad: clamp(16px, 2vw, 28px);
+  --radius: 14px;
+  --font: "League Spartan", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+button { font: inherit; }
+
+.wrap { padding-inline: var(--pad); }
+.rule { border-top: 1px solid var(--line); }
+.accent { color: var(--orange); }
+.link-accent { color: var(--red); transition: opacity .2s; }
+.link-accent:hover { opacity: .65; }
+
+.skip {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 6px; z-index: 1000;
+}
+.skip:focus { left: 8px; }
+
+/* Big page headline — "The work", "What we do", etc. */
+.hero {
+  padding: clamp(80px, 16vh, 180px) var(--pad) clamp(56px, 10vh, 110px);
+}
+.hero h1 {
+  font-weight: 600;
+  font-size: clamp(44px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.hero h1 strong { font-weight: 600; color: var(--orange); }
+
+/* Intro paragraph under a hero, between two rules */
+.intro {
+  padding: 22px var(--pad);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.intro p { max-width: 62ch; font-size: 15px; }
+.intro p + p { margin-top: 1em; }
+
+/* label | content rows */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px var(--pad);
+  border-top: 1px solid var(--line);
+}
+.row .label { font-size: 15px; }
+.row .body p { font-size: 15px; color: #222; max-width: 68ch; }
+.row .body p + p { margin-top: 1em; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

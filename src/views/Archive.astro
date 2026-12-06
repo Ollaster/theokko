@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import MasonryGallery from "../components/MasonryGallery.tsx";
+import { archive } from "../data/site";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  h1: { en: "Visual <strong>archive</strong>", fr: "Archive <strong>visuelle</strong>" },
+  intro: {
+    en: "Projects and explorations from the studio that we liked too much to leave in a folder.",
+    fr: "Des projets et explorations du studio qu'on aimait trop pour les laisser dans un dossier.",
+  },
+};
+---
+<Base lang={lang} title={lang === "fr" ? "archive visuelle" : "visual archive"}>
+  <section class="hero"><h1 set:html={t.h1[lang]} /></section>
+  <div class="intro"><p>{t.intro[lang]}</p></div>
+  <section class="wrap">
+    <MasonryGallery client:visible images={archive} columns={3} gap={20} padding={{ top: 24, bottom: 48 }} />
+  </section>
+</Base>

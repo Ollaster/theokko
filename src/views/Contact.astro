@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  h1: { en: "Contact <strong>us</strong>", fr: "Nous <strong>joindre</strong>" },
+  intro: {
+    en: "Get in touch below!<br>No commitment, no hard sell, just a conversation about what you're building.",
+    fr: "Écrivez-nous!<br>Sans engagement, sans pression, juste une conversation sur ce que vous bâtissez.",
+  },
+  reach: { en: "reach out directly", fr: "joignez-nous directement" },
+  call: { en: "call", fr: "appeler" },
+  text: { en: "text", fr: "texto" },
+  email: { en: "email", fr: "courriel" },
+};
+---
+<Base lang={lang} title={lang === "fr" ? "nous joindre" : "contact us"}>
+  <section class="hero"><h1 set:html={t.h1[lang]} /></section>
+  <div class="intro"><p set:html={t.intro[lang]} /></div>
+
+  <section class="wrap reach">
+    <h2>{t.reach[lang]}</h2>
+    <ul>
+      <li><a class="link-accent" href={`tel:${SITE.phone}`}>{t.call[lang]}</a></li>
+      <li><a class="link-accent" href={`sms:${SITE.phone}`}>{t.text[lang]}</a></li>
+      {SITE.email && <li><a class="link-accent" href={`mailto:${SITE.email}`}>{t.email[lang]}</a></li>}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .reach { padding-top: 26px; padding-bottom: 60px; }
+  h2 { font-size: 15px; margin-bottom: 18px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 15px; }
+</style>

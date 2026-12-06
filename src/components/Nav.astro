@@ -1,0 +1,66 @@
+---
+import Logo from "./Logo.astro";
+import { ui, href, stripLang, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const current = stripLang(Astro.url.pathname).replace(/\/$/, "") || "/";
+const other: Lang = lang === "en" ? "fr" : "en";
+
+const items = [
+  { path: "/", label: ui.nav.home[lang] },
+  { path: "/work", label: ui.nav.work[lang] },
+  { path: "/visualarchive", label: ui.nav.archive[lang] },
+  { path: "/services", label: ui.nav.services[lang] },
+  { path: "/about", label: ui.nav.about[lang] },
+];
+const isActive = (p: string) => (p === "/" ? current === "/" : current === p || current.startsWith(p + "/"));
+---
+<header class="nav wrap">
+  <a href={href(lang, "/")} class="nav-logo"><Logo size={36} /></a>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+  <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span><span></span></label>
+
+  <nav class="nav-links" aria-label="Main">
+    {items.map((i) => (
+      <a href={href(lang, i.path)} class:list={[{ active: isActive(i.path) }]} aria-current={isActive(i.path) ? "page" : undefined}>{i.label}</a>
+    ))}
+    <a href={href(other, current)} class="lang" hreflang={other} lang={other} title={ui.langSwitchLabel[lang]}>{ui.langSwitch[lang]}</a>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo { display: flex; }
+  .nav-links { display: flex; gap: 18px; align-items: center; font-size: 15px; }
+  .nav-links a { transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--red); }
+  .lang {
+    margin-left: 6px; font-size: 12px; letter-spacing: .04em;
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px 3px;
+  }
+  .nav-toggle, .nav-burger { display: none; }
+
+  @media (max-width: 760px) {
+    .nav-burger { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; }
+    .nav-burger span { width: 20px; height: 1.5px; background: var(--ink); transition: transform .25s; }
+    .nav-links {
+      position: absolute; top: 76px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 14px;
+      padding: 20px var(--pad) 28px; background: #fff; border-bottom: 1px solid var(--line);
+      font-size: 22px;
+      opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .2s, transform .2s;
+    }
+    .nav-toggle:checked ~ .nav-links { opacity: 1; pointer-events: auto; transform: none; }
+    .nav-toggle:checked + .nav-burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .nav-toggle:checked + .nav-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    .lang { margin-left: 0; font-size: 14px; }
+  }
+</style>

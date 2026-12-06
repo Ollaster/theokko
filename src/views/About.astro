@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import Clients from "../components/Clients.astro";
+import { href, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  h1: { en: "About <strong>ok kollective</strong>", fr: "À propos d'<strong>ok kollective</strong>" },
+  intro: {
+    en: "We're a brand identity studio based in Montreal, QC. We work with startups and local businesses who are serious about their brand and want a process that's as considered as the work itself.",
+    fr: "On est un studio d'identité de marque basé à Montréal. On travaille avec des startups et des commerces locaux qui prennent leur marque au sérieux et qui veulent un processus aussi réfléchi que le travail lui-même.",
+  },
+  who: { en: "who are we", fr: "qui sommes-nous" },
+  whoBody: {
+    en: [
+      "ok kollective is a brand identity studio that does one thing and does it well.",
+      "We believe a brand is a business asset, not a decoration. Every mark we build, every colour we choose, every typeface we specify is there for a reason, to communicate something specific to someone specific.",
+      "We work best with founders and small teams who want to be involved in the process, who have a real vision for their business, and who understand that good design takes time to do properly.",
+    ],
+    fr: [
+      "ok kollective est un studio d'identité de marque qui fait une chose, et qui la fait bien.",
+      "Pour nous, une marque est un actif d'affaires, pas une décoration. Chaque signature qu'on construit, chaque couleur qu'on choisit, chaque police qu'on spécifie est là pour une raison : communiquer quelque chose de précis à quelqu'un de précis.",
+      "On travaille mieux avec des fondateurs et de petites équipes qui veulent s'impliquer dans le processus, qui ont une vraie vision pour leur entreprise et qui comprennent qu'un bon design prend le temps qu'il faut.",
+    ],
+  },
+  what: { en: "what we do", fr: "ce qu'on fait" },
+  whatBody: {
+    en: [
+      "Brand identity is at the centre of everything we build.",
+      "From there, we bring in what each project needs: print and editorial for the brands that live in the physical world, digital and UI for those building online, and visual storytelling for the ones who need to communicate something bigger than a logo.",
+      "It all comes back to the same thing: making your brand work harder.",
+    ],
+    fr: [
+      "L'identité de marque est au centre de tout ce qu'on crée.",
+      "À partir de là, on ajoute ce dont chaque projet a besoin : l'imprimé et l'éditorial pour les marques qui vivent dans le monde physique, le numérique et l'UI pour celles qui se bâtissent en ligne, et le récit visuel pour celles qui doivent communiquer quelque chose de plus grand qu'un logo.",
+      "Tout revient à la même chose : faire travailler votre marque plus fort.",
+    ],
+  },
+  services: { en: "services", fr: "services" },
+};
+---
+<Base lang={lang} title={lang === "fr" ? "à propos" : "about us"}>
+  <section class="hero"><h1 set:html={t.h1[lang]} /></section>
+  <div class="intro"><p>{t.intro[lang]}</p></div>
+
+  <div class="row first"><h2 class="label">{t.who[lang]}</h2><div class="body">{t.whoBody[lang].map((p) => <p>{p}</p>)}</div></div>
+  <div class="row">
+    <h2 class="label">{t.what[lang]}</h2>
+    <div class="body">
+      {t.whatBody[lang].map((p) => <p>{p}</p>)}
+      <p><a href={href(lang, "/services")} class="link-accent">{t.services[lang]} →</a></p>
+    </div>
+  </div>
+
+  <Clients lang={lang} />
+  <CTA lang={lang} />
+</Base>
+
+<style>
+  .row.first { border-top: 0; }
+</style>

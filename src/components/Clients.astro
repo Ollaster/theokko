@@ -1,0 +1,32 @@
+---
+import { ui, type Lang } from "../i18n/ui";
+import { clients } from "../data/site";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="clients wrap">
+  <h2>{ui.clients[lang]}</h2>
+  <ul>
+    {clients.map((c) => (
+      <li>
+        <img src={c.src} alt="" loading="lazy" />
+        {c.hover && <img src={c.hover} alt="" loading="lazy" class="hover" />}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .clients { padding-top: 28px; padding-bottom: 44px; border-top: 1px solid var(--line); }
+  h2 { font-size: 15px; margin-bottom: 28px; }
+  ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 28px 36px; align-items: center;
+  }
+  li { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+  img { max-height: 44px; width: auto; transition: opacity .25s; }
+  .hover { position: absolute; opacity: 0; }
+  li:hover .hover { opacity: 1; }
+  li:hover img:not(.hover):has(+ .hover) { opacity: 0; }
+</style>

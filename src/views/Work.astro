@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import WorkGrid from "../components/WorkGrid.tsx";
+import { projects, TAGS } from "../data/projects";
+import { href, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const t = {
+  h1: { en: "The <strong>work</strong>", fr: "Les <strong>projets</strong>" },
+  intro: { en: "Every project starts with a conversation.<br>Here's where we took them.", fr: "Chaque projet commence par une conversation.<br>Voici où elles nous ont menés." },
+  all: { en: "All", fr: "Tous" },
+  count: { en: "{n} projects", fr: "{n} projets" },
+  soon: { en: "Coming soon", fr: "Bientôt" },
+};
+
+const items = projects.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  href: p.published ? href(lang, `/work/${p.slug}`) : null,
+  cover: p.images[0] ?? null,
+  tags: p.tags,
+}));
+const tagLabels = Object.fromEntries(Object.entries(TAGS).map(([k, v]) => [k, v[lang]]));
+---
+<Base lang={lang} title={lang === "fr" ? "projets" : "work"}>
+  <section class="hero"><h1 set:html={t.h1[lang]} /></section>
+  <div class="intro"><p set:html={t.intro[lang]} /></div>
+
+  <section class="wrap list">
+    <WorkGrid client:load items={items} tagLabels={tagLabels} allLabel={t.all[lang]} countLabel={t.count[lang]} soonLabel={t.soon[lang]} />
+  </section>
+
+  <CTA lang={lang} />
+</Base>
+
+<style is:global>
+  .list { padding-top: 22px; padding-bottom: 48px; }
+  .wg-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wg-filters button {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 13px 5px; font-size: 13px; cursor: pointer; color: var(--ink); transition: all .2s;
+  }
+  .wg-filters button:hover { border-color: var(--orange); }
+  .wg-filters button.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .wg-count { font-size: 12px; color: var(--muted); margin: 22px 0 8px; }
+  .wg-list { list-style: none; margin: 0; padding: 0; }
+  .wg-row {
+    display: grid; grid-template-columns: 48px 1fr auto 28px; align-items: center; gap: 12px;
+    padding: 11px 0; border-top: 1px solid var(--line); font-size: 18px;
+  }
+  .wg-list li:last-child .wg-row { border-bottom: 1px solid var(--line); }
+  .wg-n { font-size: 12px; color: var(--muted); }
+  .wg-name { transition: color .2s, transform .3s; }
+  a.wg-row:hover .wg-name { color: var(--red); transform: translateX(6px); }
+  .wg-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .wg-tags span { font-size: 11px; color: #9a9a9a; border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px 3px; }
+  .wg-arrow { text-align: right; color: var(--muted); transition: color .2s, transform .3s; }
+  a.wg-row:hover .wg-arrow { color: var(--red); transform: translateX(4px); }
+  .wg-soon { color: #b0b0b0; }
+  .wg-preview {
+    position: fixed; z-index: 40; width: 260px; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 10px; pointer-events: none; box-shadow: 0 12px 40px rgba(0,0,0,.15);
+  }
+  @media (max-width: 720px) {
+    .wg-row { grid-template-columns: 36px 1fr 20px; }
+    .wg-tags { display: none; }
+  }
+</style>

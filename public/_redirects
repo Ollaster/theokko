@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects
+# Old Framer case-study page that never existed -> work list
+/work/based-clothing      /work      302
+/fr/work/based-clothing   /fr/work   302
