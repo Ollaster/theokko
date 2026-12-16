@@ -29,38 +29,30 @@ const t = {
     <div slot="intro">{t.intro[lang].map((p) => <p>{p}</p>)}</div>
   </PageHero>
 
-  <section class="list">
-    {services.map((s, i) => (
-      <div class="svc wrap">
-        <div class="name">
-          <span class="n">{String(i + 1).padStart(2, "0")}</span>
-          <h2 set:html={s.name[lang]} />
-        </div>
-        <div class="body">
-          <h3>{s.title[lang]}</h3>
-          {s.body.map((b) => <p>{b[lang]}</p>)}
-          <p class="for">{t.builtFor[lang]} {s.builtFor[lang]}</p>
-        </div>
+  <!-- Same label | content rows as the About page (styles in global.css) -->
+  {services.map((s, i) => (
+    <div class:list={["row", { first: i === 0 }]}>
+      <h2 class="label">
+        <span class="n">{String(i + 1).padStart(2, "0")}</span>
+        <span set:html={s.name[lang]} />
+      </h2>
+      <div class="body">
+        <h3>{s.title[lang]}</h3>
+        {s.body.map((b) => <p>{b[lang]}</p>)}
+        <p class="for">{t.builtFor[lang]} {s.builtFor[lang]}</p>
       </div>
-    ))}
-  </section>
+    </div>
+  ))}
 
   <Clients lang={lang} />
   <CTA lang={lang} variant="services" />
 </Base>
 
 <style>
-  .list { padding-top: 6px; }
-  .svc { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding-top: 22px; padding-bottom: 24px; }
-  .svc + .svc { border-top: 1px solid var(--line); }
-  .n { display: block; color: var(--orange); font-size: var(--text-sm); margin-bottom: 2px; }
-  h2 { font-size: var(--text); line-height: 1.1; }
-  h3 { font-size: var(--text); font-weight: 600; margin-bottom: 10px; }
-  .body p { font-size: var(--text); color: #222; max-width: 70ch; }
-  .body p + p { margin-top: .9em; }
-  .body .for { color: var(--orange); font-size: var(--text-sm); }
-  @media (max-width: 720px) {
-    .svc { grid-template-columns: 1fr; gap: 10px; }
-    h2 :global(br) { display: none; }
-  }
+  .row.first { border-top: 0; }
+  /* small orange number above each service name */
+  .n { display: block; color: var(--orange); font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; margin-bottom: 6px; }
+  /* one-line summary at the top of each service: semibold, a step below the section heading */
+  h3 { font-size: var(--text); font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+  .body .for { color: var(--orange); font-size: var(--text-sm); margin-top: 1.2em; }
 </style>

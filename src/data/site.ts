@@ -29,7 +29,7 @@ export const archive = [
 
 export const services: { name: T; title: T; body: T[]; builtFor: T }[] = [
   {
-    name: { en: "brand<br>identity", fr: "identité<br>de marque" },
+    name: { en: "brand identity", fr: "identité de marque" },
     title: { en: "The foundation everything runs on", fr: "La fondation sur laquelle tout repose" },
     body: [
       {
@@ -48,7 +48,7 @@ export const services: { name: T; title: T; body: T[]; builtFor: T }[] = [
     },
   },
   {
-    name: { en: "print &amp;<br>editorial", fr: "imprimé &amp;<br>éditorial" },
+    name: { en: "print &amp; editorial", fr: "imprimé &amp; éditorial" },
     title: { en: "For brands that live in the physical world", fr: "Pour les marques qui vivent dans le monde physique" },
     body: [
       {
@@ -66,7 +66,7 @@ export const services: { name: T; title: T; body: T[]; builtFor: T }[] = [
     },
   },
   {
-    name: { en: "visual<br>storytelling", fr: "récit<br>visuel" },
+    name: { en: "visual storytelling", fr: "récit visuel" },
     title: { en: "For when a brand needs to make people feel something", fr: "Quand une marque doit faire ressentir quelque chose" },
     body: [
       {
@@ -80,7 +80,7 @@ export const services: { name: T; title: T; body: T[]; builtFor: T }[] = [
     },
   },
   {
-    name: { en: "digital<br>&amp; UI", fr: "numérique<br>&amp; UI" },
+    name: { en: "digital &amp; UI", fr: "numérique &amp; UI" },
     title: { en: "When your brand needs to work online", fr: "Quand votre marque doit fonctionner en ligne" },
     body: [
       {
