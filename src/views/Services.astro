@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import CTA from "../components/CTA.astro";
 import Clients from "../components/Clients.astro";
 import { services } from "../data/site";
@@ -23,8 +24,10 @@ const t = {
 };
 ---
 <Base lang={lang} title="services">
-  <section class="hero"><h1 set:html={t.h1[lang]} /></section>
-  <div class="intro">{t.intro[lang].map((p) => <p>{p}</p>)}</div>
+  <PageHero>
+    <h1 set:html={t.h1[lang]} />
+    <div slot="intro">{t.intro[lang].map((p) => <p>{p}</p>)}</div>
+  </PageHero>
 
   <section class="list">
     {services.map((s, i) => (
@@ -50,12 +53,12 @@ const t = {
   .list { padding-top: 6px; }
   .svc { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding-top: 22px; padding-bottom: 24px; }
   .svc + .svc { border-top: 1px solid var(--line); }
-  .n { display: block; color: var(--orange); font-size: 12px; margin-bottom: 2px; }
-  h2 { font-size: 16px; line-height: 1.1; }
-  h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
-  .body p { font-size: 14px; color: #222; max-width: 90ch; }
+  .n { display: block; color: var(--orange); font-size: var(--text-sm); margin-bottom: 2px; }
+  h2 { font-size: var(--text); line-height: 1.1; }
+  h3 { font-size: var(--text); font-weight: 600; margin-bottom: 10px; }
+  .body p { font-size: var(--text); color: #222; max-width: 70ch; }
   .body p + p { margin-top: .9em; }
-  .body .for { color: var(--orange); font-size: 12px; }
+  .body .for { color: var(--orange); font-size: var(--text-sm); }
   @media (max-width: 720px) {
     .svc { grid-template-columns: 1fr; gap: 10px; }
     h2 :global(br) { display: none; }

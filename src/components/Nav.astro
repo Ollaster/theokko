@@ -34,16 +34,16 @@ const isActive = (p: string) => (p === "/" ? current === "/" : current === p || 
   .nav {
     position: sticky; top: 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between;
-    height: 76px; background: rgba(255,255,255,.92);
+    height: var(--nav); background: rgba(255,255,255,.92);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   .nav-logo { display: flex; }
-  .nav-links { display: flex; gap: 18px; align-items: center; font-size: 15px; }
+  .nav-links { display: flex; gap: 18px; align-items: center; font-size: var(--text); }
   .nav-links a { transition: color .2s; }
   .nav-links a:hover, .nav-links a.active { color: var(--red); }
   .lang {
-    margin-left: 6px; font-size: 12px; letter-spacing: .04em;
+    margin-left: 6px; font-size: var(--text-sm); letter-spacing: .04em;
     border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px 3px;
   }
   .nav-toggle, .nav-burger { display: none; }
@@ -52,7 +52,7 @@ const isActive = (p: string) => (p === "/" ? current === "/" : current === p || 
     .nav-burger { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; }
     .nav-burger span { width: 20px; height: 1.5px; background: var(--ink); transition: transform .25s; }
     .nav-links {
-      position: absolute; top: 76px; left: 0; right: 0;
+      position: absolute; top: var(--nav); left: 0; right: 0;
       flex-direction: column; align-items: flex-start; gap: 14px;
       padding: 20px var(--pad) 28px; background: #fff; border-bottom: 1px solid var(--line);
       font-size: 22px;
@@ -61,6 +61,6 @@ const isActive = (p: string) => (p === "/" ? current === "/" : current === p || 
     .nav-toggle:checked ~ .nav-links { opacity: 1; pointer-events: auto; transform: none; }
     .nav-toggle:checked + .nav-burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
     .nav-toggle:checked + .nav-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-    .lang { margin-left: 0; font-size: 14px; }
+    .lang { margin-left: 0; font-size: var(--text-sm); }
   }
 </style>

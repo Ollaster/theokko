@@ -64,12 +64,12 @@ const remaining = rest.slice(2);
   h1 { font-weight: 600; color: var(--accent); font-size: clamp(40px, 5.4vw, 78px); line-height: 1; letter-spacing: -0.035em; }
   .head > div { border-left: 1px solid var(--line); padding-left: 18px; }
   .tagline { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1; color: #333; }
-  .scope { font-size: 12px; color: var(--muted); margin-top: 10px; }
-  .row .label { color: var(--accent); text-transform: uppercase; font-size: 13px; letter-spacing: .02em; }
+  .scope { font-size: var(--text-sm); color: var(--muted); margin-top: 10px; }
+  .row .label { color: var(--accent); text-transform: uppercase; font-size: var(--text-sm); letter-spacing: .02em; }
   .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 24px; padding-top: 4px; }
   .pics img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius); background: #f2f2f2; }
   .pics img:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 8; }
-  .pager { display: flex; justify-content: space-between; padding-top: 26px; padding-bottom: 40px; border-top: 1px solid var(--line); font-size: 15px; }
+  .pager { display: flex; justify-content: space-between; padding-top: 26px; padding-bottom: 40px; border-top: 1px solid var(--line); font-size: var(--text); }
   .pager a:hover { color: var(--accent); }
   @media (max-width: 720px) {
     .head { grid-template-columns: 1fr; }

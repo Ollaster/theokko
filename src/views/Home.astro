@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import CTA from "../components/CTA.astro";
+import PageHero from "../components/PageHero.astro";
 import { featured } from "../data/projects";
 import { href, type Lang } from "../i18n/ui";
 
@@ -16,12 +17,11 @@ const t = {
 };
 ---
 <Base lang={lang}>
-  <section class="hero home-hero">
+  <PageHero full>
     <h1 set:html={t.h1[lang]} />
     <p class="typed" data-text={t.typed[lang]} aria-label={t.typed[lang]}><span aria-hidden="true"></span><i aria-hidden="true"></i></p>
-  </section>
-
-  <div class="intro"><p>{t.intro[lang]}</p></div>
+    <p slot="intro">{t.intro[lang]}</p>
+  </PageHero>
 
   <section class="selected wrap">
     <header>
@@ -65,17 +65,16 @@ const t = {
 </script>
 
 <style>
-  .home-hero { padding-top: clamp(90px, 18vh, 200px); }
   .typed { font-size: clamp(26px, 3vw, 42px); margin-top: 24px; min-height: 1.2em; }
   .typed i { display: inline-block; width: 2px; height: .9em; background: currentColor; margin-left: 3px; vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
   .selected { padding-top: 22px; padding-bottom: 40px; }
-  .selected header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 15px; }
+  .selected header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: var(--text); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
   .card .img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: #f2f2f2; }
   .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .card:hover img { transform: scale(1.03); }
-  .card p { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .card p { font-size: var(--text-sm); color: var(--muted); margin-top: 10px; }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
 </style>

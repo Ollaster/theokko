@@ -53,19 +53,41 @@ const logos = clients.map((c) => {
       ))}
     </div>
   </div>
+  <p class="swipe-hint wrap" aria-hidden="true">{lang === "fr" ? "glissez" : "swipe"} <span>→</span></p>
 </section>
+
+<script>
+  // Only matters for the swipeable (reduced-motion) version: fades the left edge
+  // once you've scrolled, removes the right fade at the end, hides the swipe hint.
+  document.querySelectorAll<HTMLElement>(".clients").forEach((section) => {
+    const row = section.querySelector<HTMLElement>(".marquee");
+    if (!row) return;
+    const last = row.querySelector("ul li:last-child");
+    const update = () => {
+      section.classList.toggle("scrolled", row.scrollLeft > 4);
+      // "at the end" = the last logo is fully in view
+      const lastRight = last ? last.getBoundingClientRect().right : 0;
+      section.classList.toggle("at-end", lastRight <= row.getBoundingClientRect().right + 1);
+    };
+    row.addEventListener("scroll", update, { passive: true });
+    // logos load as they come into view and widen the row, so re-check then too
+    row.querySelectorAll("img").forEach((img) => img.addEventListener("load", update));
+    update();
+  });
+</script>
 
 <style>
   /* ---- Things you'll most likely want to tweak ---- */
   .clients {
     --speed: 40s;        /* time for one full loop: bigger = slower */
     --gap: 72px;         /* space between logos */
+    --gap-phone: 40px;   /* space between logos on phones */
     /* Logo sizes are set at the top of this file (BASE, STRENGTH)
        and per logo in src/data/site.ts (scale). */
   }
 
   .clients { padding-top: 28px; padding-bottom: 44px; border-top: 1px solid var(--line); }
-  h2 { font-size: 15px; margin-bottom: 28px; }
+  h2 { font-size: var(--text); margin-bottom: 28px; }
 
   /* The window you look through. Edges fade out with a mask. */
   .marquee {
@@ -101,11 +123,43 @@ const logos = clients.map((c) => {
   li:hover .hover { opacity: 1; }
   li:hover img:not(.hover):has(+ .hover) { opacity: 0; }
 
-  /* People who turn off motion in their system settings get a static, wrapping grid */
+  @media (max-width: 720px) {
+    .clients { --gap: var(--gap-phone); }
+  }
+
+  .swipe-hint { display: none; }
+
+  /* People who turn on "Reduce Motion" in their phone/computer settings get a
+     still row they can swipe through sideways instead of an animation. */
   @media (prefers-reduced-motion: reduce) {
-    .marquee { -webkit-mask-image: none; mask-image: none; padding-inline: var(--pad); }
-    .track { width: auto; animation: none; }
-    ul { flex-wrap: wrap; gap: 28px 40px; padding-right: 0; height: auto; }
-    ul[aria-hidden] { display: none; }
+    .marquee {
+      overflow-x: auto;
+      scrollbar-width: none;          /* hide the scrollbar (Firefox) */
+      /* Fade only the right edge at first, to show there's more to the right */
+      -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+              mask-image: linear-gradient(to right, #000 80%, transparent);
+    }
+    .marquee::-webkit-scrollbar { display: none; } /* hide the scrollbar (Safari/Chrome) */
+    .scrolled .marquee {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 80%, transparent);
+              mask-image: linear-gradient(to right, transparent, #000 12%, #000 80%, transparent);
+    }
+    .at-end .marquee {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 12%);
+              mask-image: linear-gradient(to right, transparent, #000 12%);
+    }
+    .track { animation: none; }
+    ul { padding-inline: var(--pad); }
+    ul[aria-hidden] { display: none; }  /* the loop copy isn't needed */
+
+    /* "swipe →" hint, only on touch screens, gone once they've swiped */
+    .swipe-hint {
+      font-size: var(--text-sm); color: var(--muted); text-align: right;
+      margin-top: 14px; transition: opacity .3s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (hover: none) {
+    .swipe-hint { display: block; }
+    .scrolled .swipe-hint { opacity: 0; }
   }
 </style>

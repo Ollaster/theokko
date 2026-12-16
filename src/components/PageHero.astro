@@ -1,0 +1,53 @@
+---
+// The opening section of a page: big headline + intro paragraph.
+//   <PageHero full>  → fills the whole screen (home page)
+//   <PageHero>       → fills 75% of the screen (other pages)
+// The nav bar counts toward the height, so on the home page
+// nav + this section = exactly one screen.
+//
+// Usage:
+//   <PageHero>
+//     <h1>The <strong>work</strong></h1>
+//     <p slot="intro">Every project starts with a conversation.</p>
+//   </PageHero>
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<section class:list={["page-hero", { full }]}>
+  <div class="headline wrap"><slot /></div>
+  {Astro.slots.has("intro") && <div class="intro wrap"><slot name="intro" /></div>}
+</section>
+
+<style>
+  .page-hero {
+    display: grid;
+    grid-template-rows: 1fr auto; /* headline takes the free space, intro sits at the bottom */
+    /* svh = height of the screen with the phone's browser bars showing.
+       Older browsers that don't know svh use the vh line instead. */
+    min-height: calc(75vh - var(--nav));
+    min-height: calc(75svh - var(--nav));
+  }
+  .page-hero.full {
+    min-height: calc(100vh - var(--nav));
+    min-height: calc(100svh - var(--nav));
+  }
+
+  /* Headline: vertically centred in its space */
+  .headline {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 48px;
+  }
+
+  /* Intro band: paragraph vertically centred between the two lines */
+  .intro {
+    display: flex;
+    align-items: center;
+    min-height: 120px;
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .intro > :global(*) { width: 100%; }
+</style>

@@ -12,6 +12,11 @@
   --pad: clamp(16px, 2vw, 28px);
   --radius: 14px;
   --font: "League Spartan", system-ui, sans-serif;
+  --nav: 76px;        /* height of the top nav bar */
+
+  /* Type scale: use these instead of typing pixel sizes */
+  --text: 18px;       /* all reading text: paragraphs, links, labels */
+  --text-sm: 14px;    /* meta text: captions, tags, filters, small print */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -19,7 +24,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 16px;
+  font-size: var(--text);
   line-height: 1.35;
   color: var(--ink);
   background: var(--bg);
@@ -42,26 +47,21 @@ button { font: inherit; }
 }
 .skip:focus { left: 8px; }
 
-/* Big page headline — "The work", "What we do", etc. */
-.hero {
-  padding: clamp(80px, 16vh, 180px) var(--pad) clamp(56px, 10vh, 110px);
-}
-.hero h1 {
+/* Big page headline — "The work", "What we do", etc. (inside PageHero) */
+.page-hero h1 {
   font-weight: 600;
   font-size: clamp(44px, 6.4vw, 92px);
   line-height: 1;
   letter-spacing: -0.04em;
 }
-.hero h1 strong { font-weight: 600; color: var(--orange); }
+.page-hero h1 strong { font-weight: 600; color: var(--orange); }
 
-/* Intro paragraph under a hero, between two rules */
-.intro {
-  padding: 22px var(--pad);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.intro p { max-width: 62ch; font-size: 15px; }
+/* Intro paragraph under the headline: half the page wide, full width on phones */
+.intro p { font-size: var(--text); max-width: 50%; }
 .intro p + p { margin-top: 1em; }
+@media (max-width: 720px) {
+  .intro p { max-width: none; }
+}
 
 /* label | content rows */
 .row {
@@ -71,8 +71,8 @@ button { font: inherit; }
   padding: 26px var(--pad);
   border-top: 1px solid var(--line);
 }
-.row .label { font-size: 15px; }
-.row .body p { font-size: 15px; color: #222; max-width: 68ch; }
+.row .label { font-size: var(--text); }
+.row .body p { font-size: var(--text); color: #222; max-width: 68ch; }
 .row .body p + p { margin-top: 1em; }
 @media (max-width: 720px) {
   .row { grid-template-columns: 1fr; gap: 10px; }
