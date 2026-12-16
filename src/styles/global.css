@@ -36,7 +36,10 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, p { margin: 0; font-weight: inherit; }
 button { font: inherit; }
 
-.wrap { padding-inline: var(--pad); }
+/* The page margin: everything, lines included, stays --pad away from the screen edges */
+body { padding-inline: var(--pad); }
+/* .wrap used to add the margin itself; the body does it now */
+.wrap { padding-inline: 0; }
 .rule { border-top: 1px solid var(--line); }
 .accent { color: var(--orange); }
 .link-accent { color: var(--red); transition: opacity .2s; }
@@ -69,7 +72,7 @@ button { font: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
-  padding: 40px var(--pad) 44px;
+  padding: 40px 0 44px;
   border-top: 1px solid var(--line);
 }
 /* Section heading (left column): bigger and semibold so it reads as a heading */
@@ -83,7 +86,7 @@ button { font: inherit; }
 .row .body p + p { margin-top: 1em; }
 @media (max-width: 720px) {
   /* Stacked on phones: heading on top, clear gap, then the body */
-  .row { grid-template-columns: 1fr; gap: 18px; padding: 32px var(--pad) 36px; }
+  .row { grid-template-columns: 1fr; gap: 18px; padding: 32px 0 36px; }
   .row .label { font-size: 24px; }
 }
 
